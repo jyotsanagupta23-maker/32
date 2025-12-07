@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Slider</title>
+    <style>
+        .myslides {
+            display: block;
+            width: 300px;
+            height: 300px;
+            animation: slideAnimation 10s infinite;
+        }
+    </style>
+</head>
+<body>
+    <section>
+    <img class="myslides" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYpjtkTNWVsd0Mhmr5v6yP3y744QYyXPHgkw&s">
+    <img class="myslides" src="https://pngimg.com/d/pen_PNG7412.png">
+    <img class="myslides" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_0jKIbuOD1ExfGlEZIJbzDp-7sif-3BYvfg&s">
+    <img class="myslides"src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs1yR62iiHwUiooCVn-9DiwAz4qeiUmcsFIg&s">
+    </section>
+    <script>
+        var myIndex = 0;
+        carousel();
+        function carousel() {
+            var i;
+            var x = document.getElementById("myslides");
+            for (i = 0; i < x.length; i++) {
+                x[i].style.display = "none";
+            }
+             myIndex++;
+             if (myIndex > x.length) {myIndex = 1}
+             x[myIndex - 1].style.display = "block";
+             setTimeout(carousel, 3000);
+        }
+    </script>
+    </body>
+</body>
+</html>
